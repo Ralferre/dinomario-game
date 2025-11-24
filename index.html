@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jump Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <style>
+        /* Garante que funcione bem no celular */
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-board">
+        <img src="assets/images/mario_running.gif" alt="player" class="mario">
+        <img src="assets/images/pipe.png" alt="obstacle" class="pipe">
+        <img class="background">
+        <img class="floor">
+        <audio src="assets/audios/music_mario.mpeg" autoplay="true"></audio>
+    </div>
+    <button onClick="window.location.reload();" class="restart">Restart</button>
+</body>
+
+</html>
