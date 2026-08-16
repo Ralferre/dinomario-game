@@ -1,34 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jump Game</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
-    <style>
-        /* Garante que funcione bem no celular */
-        body,
-        html {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            height: 100%;
-            touch-action: manipulation;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1a2b">
+  <meta name="description" content="DinoMário — jogo de corrida infinita feito com HTML, CSS e JavaScript.">
+  <title>DinoMário</title>
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <div class="game-board">
-        <img src="assets/images/mario_running.gif" alt="player" class="mario">
-        <img src="assets/images/pipe.png" alt="obstacle" class="pipe">
-        <img class="background">
-        <img class="floor">
-        <audio src="assets/audios/music_mario.mpeg" autoplay="true"></audio>
+  <main class="stage">
+    <div class="screen">
+      <canvas id="game" width="960" height="400"
+              role="img"
+              aria-label="Área do jogo DinoMário. Use espaço, seta para cima ou toque na tela para pular."></canvas>
     </div>
-    <button onClick="window.location.reload();" class="restart">Restart</button>
+
+    <div class="controls">
+      <button id="btn-play"    class="btn btn--primary" type="button">Jogar</button>
+      <button id="btn-pause"   class="btn" type="button" hidden>Pausar</button>
+      <button id="btn-restart" class="btn" type="button">Restart</button>
+      <button id="btn-sound"   class="btn btn--ghost" type="button" aria-pressed="false">Som: on</button>
+    </div>
+
+    <p class="hint">
+      <strong>Espaço</strong> / <strong>↑</strong> / toque na tela para pular ·
+      <strong>P</strong> pausa · <strong>R</strong> recomeça · <strong>M</strong> muta
+    </p>
+  </main>
+
+  <!-- A música só começa depois de um clique: navegador nenhum permite
+       autoplay sem interação do usuário. O atributo `loop` faz a repetição. -->
+  <audio id="music" src="assets/audios/music_mario.mpeg" loop preload="none"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
 </body>
 
 </html>
