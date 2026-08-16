@@ -21,6 +21,8 @@ const Sound = {
   init(musicElement) {
     this.music = musicElement || null;
     if (this.music) {
+      // A trilha vem do config: um lugar só para trocar de música.
+      if (CONFIG.audio.musicSrc) this.music.src = CONFIG.audio.musicSrc;
       this.music.loop = true;                        // repetição da música
       this.music.volume = CONFIG.audio.musicVolume;
       // Cinto e suspensório: alguns navegadores ignoram `loop` em certos

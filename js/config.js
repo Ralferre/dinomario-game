@@ -69,7 +69,10 @@ const CONFIG = {
   },
 
   audio: {
-    musicSrc: 'assets/audios/music_mario.mpeg',
+    /* Trocar a trilha = trocar esta linha. A extensão importa: servidores
+       decidem o Content-Type por ela, e o iOS recusa áudio anunciado como
+       vídeo. Use .mp3 para arquivos MPEG layer III. */
+    musicSrc: 'assets/audios/music_mario.mp3',
     musicVolume: 0.3,
     sfxVolume: 0.22,
   },

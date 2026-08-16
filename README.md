@@ -38,7 +38,7 @@ js/sprites.js       desenho do personagem, inimigos, moedas e cenário
 js/audio.js         música em loop + efeitos gerados por Web Audio
 js/game.js          motor: estados, física, colisão, pontuação
 js/main.js          controles (teclado/mouse/toque) e ajuste de tela
-assets/audios/      trilha sonora
+assets/audios/      trilha sonora (definida em CONFIG.audio.musicSrc)
 assets/images/      favicon
 ```
 

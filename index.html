@@ -34,8 +34,10 @@
   </main>
 
   <!-- A música só começa depois de um clique: navegador nenhum permite
-       autoplay sem interação do usuário. O atributo `loop` faz a repetição. -->
-  <audio id="music" src="assets/audios/music_mario.mpeg" loop preload="none"></audio>
+       autoplay sem interação do usuário. O atributo `loop` faz a repetição.
+       O arquivo é definido em CONFIG.audio.musicSrc (js/config.js), e
+       `preload="none"` evita baixar 5 MB antes de o jogador querer jogar. -->
+  <audio id="music" loop preload="none"></audio>
 
   <script src="js/config.js"></script>
   <script src="js/sprites.js"></script>
