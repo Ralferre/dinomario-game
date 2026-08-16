@@ -9,9 +9,17 @@ const CONFIG = {
   /* Resolução lógica do jogo. O canvas é desenhado sempre neste tamanho e
      depois escalado por CSS para caber em qualquer tela (ver style.css). */
   world: {
-    width: 960,
-    height: 400,
+    width: 960,            // largura padrão (desktop / paisagem)
+    height: 400,           // altura lógica — sempre esta
     groundY: 322,          // linha do chão (topo da grama)
+
+    /* A largura lógica se adapta ao formato da tela: num celular em pé a
+       proporção 2.4 deixaria o jogo com ~145px de altura, uma tira fina.
+       Estreitando a largura, o jogo fica proporcionalmente mais alto e as
+       peças ficam maiores. A altura lógica nunca muda, então a física e a
+       jogabilidade são idênticas em qualquer aparelho. */
+    minAspect: 1.45,       // celular em pé
+    maxAspect: 2.4,        // paisagem / desktop
   },
 
   hero: {

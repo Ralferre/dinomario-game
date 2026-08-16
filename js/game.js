@@ -43,6 +43,15 @@ class Game {
     this._raf = null;
   }
 
+  /**
+   * Ajusta a largura lógica da cena. A altura e a física não mudam — só
+   * entra menos (ou mais) cenário na tela, como um enquadramento diferente
+   * da mesma câmera.
+   */
+  setViewport(width) {
+    this.W = Math.round(width);
+  }
+
   /* --------------------------------------------------------------- setup -- */
 
   reset() {

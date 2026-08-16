@@ -12,7 +12,10 @@
 }
 
 :root {
-  --aspect: 2.4;              /* 960 / 400 */
+  /* Ambas são recalculadas pelo JavaScript conforme o tamanho da tela.
+     Os valores aqui são só o ponto de partida (desktop). */
+  --aspect: 2.4;
+  --chrome: 140px;            /* altura dos botões + dica */
   --ui: #e9f1fb;
   --ui-dim: #9fb3cd;
   --surface-2: #1e3050;
@@ -33,14 +36,20 @@ body {
   background: radial-gradient(circle at 50% 0%, #1b2c49 0%, #0d1626 70%);
   color: var(--ui);
   font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+
+  /* Comportamento de app, não de página: sem "puxar para atualizar", sem
+     seleção de texto ao segurar o dedo e sem o flash cinza do toque. */
   overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* -------------------------------------------------------------- palco -- */
 /* A largura é o menor valor entre "cabe na largura" e "cabe na altura".
    É isso que deixa o jogo responsivo sem media query e sem cortar nada. */
 .stage {
-  width: min(100%, 1100px, (100dvh - 140px) * var(--aspect));
+  width: min(100%, 1100px, (100dvh - var(--chrome)) * var(--aspect));
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -48,14 +57,14 @@ body {
 
 @supports not (height: 100dvh) {
   .stage {
-    width: min(100%, 1100px, (100vh - 140px) * var(--aspect));
+    width: min(100%, 1100px, (100vh - var(--chrome)) * var(--aspect));
   }
 }
 
 .screen {
   position: relative;
   width: 100%;
-  aspect-ratio: 960 / 400;
+  aspect-ratio: var(--aspect);
   border: 3px solid #0a1220;
   border-radius: 12px;
   overflow: hidden;

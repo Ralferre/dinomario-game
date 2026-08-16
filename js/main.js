@@ -20,13 +20,44 @@
      esticado por CSS para caber na tela, e aqui só ajustamos a densidade de
      pixels para não ficar borrado em telas retina. Resultado: funciona de
      um celular pequeno a um monitor grande, sem mudar uma linha da lógica. */
+  const controls = document.querySelector('.controls');
+  const hint = document.querySelector('.hint');
+  const root = document.documentElement;
+
+  /** Altura ocupada por botões e dica — o que sobra é do jogo.
+      `offsetHeight` já retorna 0 quando o elemento está escondido. */
+  function chromeHeight() {
+    const c = controls ? controls.offsetHeight : 46;
+    const h = hint ? hint.offsetHeight : 0;
+    return c + h + 44;   // + espaçamentos e respiro da página
+  }
+
+  /** Proporção ideal para o espaço disponível, dentro dos limites. */
+  function computeAspect() {
+    const availW = root.clientWidth - 24;
+    const availH = Math.max(root.clientHeight - chromeHeight(), 150);
+    const { minAspect, maxAspect } = CONFIG.world;
+    return Math.max(minAspect, Math.min(maxAspect, availW / availH));
+  }
+
   function resize() {
+    // 1. define o formato da caixa (o CSS usa estas duas variáveis)
+    const aspect = computeAspect();
+    root.style.setProperty('--aspect', aspect.toFixed(4));
+    root.style.setProperty('--chrome', chromeHeight() + 'px');
+
+    // 2. informa ao jogo quantos pixels lógicos cabem na largura
+    const logicalW = Math.round(CONFIG.world.height * aspect);
+    game.setViewport(logicalW);
+
+    // 3. casa o buffer do canvas com o tamanho real na tela, respeitando a
+    //    densidade de pixels do aparelho (senão fica borrado em retina)
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
-    const cssW = rect.width || CONFIG.world.width;
-    const scale = cssW / CONFIG.world.width;
+    const cssW = rect.width || logicalW;
+    const scale = cssW / logicalW;
 
-    canvas.width = Math.round(CONFIG.world.width * scale * dpr);
+    canvas.width = Math.round(logicalW * scale * dpr);
     canvas.height = Math.round(CONFIG.world.height * scale * dpr);
 
     const ctx = canvas.getContext('2d');
